@@ -18,7 +18,7 @@ export default function Header() {
                 Jackson Hole
               </span>
               <span className="text-xs text-blue-600 font-semibold leading-tight">
-                Transfer Service
+                Taxi Service
               </span>
             </div>
           </Link>

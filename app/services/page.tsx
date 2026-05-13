@@ -11,7 +11,7 @@ const services = [
     icon: Plane,
     title: 'Airport Transfer',
     shortDesc: 'Safe and comfortable transfer to all airports',
-    description: 'We offer professional transfer services to Istanbul and surrounding airports. With our flight tracking system, we monitor your delays in real-time, ensuring you always arrive at the airport on time.',
+    description: 'We offer professional Taxi Services to Istanbul and surrounding airports. With our flight tracking system, we monitor your delays in real-time, ensuring you always arrive at the airport on time.',
     features: [
       'Flight tracking system',
       'Meet & Greet service',

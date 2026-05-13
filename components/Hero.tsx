@@ -100,7 +100,7 @@ export default function Hero() {
             Safe and Comfortable
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800">
-              Transfer Service
+              Taxi Service
             </span>
           </h1>
 

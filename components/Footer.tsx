@@ -20,7 +20,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-400 leading-relaxed mb-4">
-              Safe, comfortable and professional transfer services in the beautiful Jackson Hole, Wyoming area. 
+              Safe, comfortable and professional Taxi Services in the beautiful Jackson Hole, Wyoming area. 
               Serving Grand Teton National Park and surrounding areas since 2013.
             </p>
             <div className="flex items-center gap-2 text-blue-400 text-sm">
@@ -96,7 +96,7 @@ export default function Footer() {
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">
-              &copy; {currentYear} Jackson Hole Transfer Service. All rights reserved.
+              &copy; {currentYear} Jackson Hole Taxi Service. All rights reserved.
             </p>
             <p className="text-gray-500 text-sm flex items-center gap-2">
               <Mountain className="w-4 h-4 text-blue-400" />

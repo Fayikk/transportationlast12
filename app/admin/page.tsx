@@ -154,7 +154,7 @@ export default function AdminPage() {
           <div className="flex justify-between items-center">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Admin Panel</h1>
-              <p className="text-gray-600">Jackson Hole Transfer Service</p>
+              <p className="text-gray-600">Jackson Hole Taxi Service</p>
             </div>
             <button
               onClick={handleLogout}

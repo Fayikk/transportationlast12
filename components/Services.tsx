@@ -7,7 +7,7 @@ const services = [
   {
     icon: Plane,
     title: 'Airport Transfer',
-    description: 'Safe and comfortable transfer service to all airports. Always on time with flight tracking.',
+    description: 'Safe and comfortable Taxi Service to all airports. Always on time with flight tracking.',
     features: ['Flight tracking', 'Meet & Greet', 'Luggage assistance'],
     color: 'from-blue-500 to-blue-600',
   },
