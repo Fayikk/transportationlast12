@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, Calendar, MapPin, Phone, Mail, User, Users, Car, Clock, CheckCircle, XCircle } from 'lucide-react';
+import { Lock, Calendar, MapPin, Phone, User, Users, Car, Clock, CheckCircle } from 'lucide-react';
 
 type Booking = {
   id: string;
@@ -22,6 +22,7 @@ type Booking = {
 };
 
 export default function AdminPage() {
+  
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [username, setUsername] = useState('');
@@ -82,6 +83,7 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
+      
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 flex items-center justify-center px-4">
         <div className="max-w-md w-full">
           <div className="bg-white rounded-2xl shadow-2xl p-8">
@@ -153,9 +155,11 @@ export default function AdminPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
             <div>
+              
               <h1 className="text-2xl font-bold text-gray-900">Admin Panel</h1>
               <p className="text-gray-600">Jackson Hole Taxi Service</p>
             </div>
+            
             <button
               onClick={handleLogout}
               className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors"
@@ -328,6 +332,7 @@ export default function AdminPage() {
                 </tbody>
               </table>
             </div>
+            
           )}
         </div>
       </div>
