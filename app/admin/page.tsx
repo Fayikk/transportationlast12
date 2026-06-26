@@ -1,8 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Lock, Calendar, MapPin, Phone, User, Users, Car, Clock, CheckCircle } from 'lucide-react';
+import { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { 
+  Calendar, QrCode, MapPin, Phone, User, Users, Car, Clock, CheckCircle 
+} from 'lucide-react';
 
 type Booking = {
   id: string;
@@ -21,28 +24,17 @@ type Booking = {
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
 };
 
-export default function AdminPage() {
-  
+function AdminPageContent() {
   const router = useRouter();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const searchParams = useSearchParams();
+  const view = searchParams.get('v') === 'bookings' ? 'bookings' : 'hub';
+  
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [pendingCount, setPendingCount] = useState(0);
+  const [qrCount, setQrCount] = useState(0);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (username === 'admin' && password === 'admin2026!') {
-      setIsAuthenticated(true);
-      setError('');
-      loadBookings();
-    } else {
-      setError('Invalid username or password');
-    }
-  };
-
+  // Load Bookings
   const loadBookings = async () => {
     setLoading(true);
     try {
@@ -50,11 +42,11 @@ export default function AdminPage() {
       const data = await response.json();
       
       if (data.success) {
-        // En yeni rezervasyonları üste getir
         const sortedBookings = data.bookings.sort((a: Booking, b: Booking) => 
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
         );
         setBookings(sortedBookings);
+        setPendingCount(sortedBookings.filter((b: Booking) => b.status === 'pending').length);
       }
     } catch (error) {
       console.error('Error loading bookings:', error);
@@ -63,13 +55,22 @@ export default function AdminPage() {
     }
   };
 
-  const handleLogout = () => {
-    setIsAuthenticated(false);
-    setUsername('');
-    setPassword('');
-    setBookings([]);
-    router.push('/');
-  };
+  useEffect(() => {
+    loadBookings();
+    
+    // Load QR count from storage
+    const stored = localStorage.getItem("admin_qr_items");
+    if (stored) {
+      try {
+        const items = JSON.parse(stored);
+        if (Array.isArray(items)) {
+          setQrCount(items.length);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, []);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleString('en-US', {
@@ -81,261 +82,247 @@ export default function AdminPage() {
     });
   };
 
-  if (!isAuthenticated) {
+  if (view === 'hub') {
     return (
-      
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 flex items-center justify-center px-4">
-        <div className="max-w-md w-full">
-          <div className="bg-white rounded-2xl shadow-2xl p-8">
-            <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="w-8 h-8 text-white" />
+      <div className="container mx-auto px-4 py-16 max-w-4xl flex-grow flex flex-col justify-center">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">Welcome to the Administration System</h2>
+          <p className="mt-2 text-gray-600 text-lg">Please select the action you want to perform.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Card 1: Bookings */}
+          <Link 
+            href="/admin?v=bookings"
+            className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Calendar className="w-8 h-8" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Login</h1>
-              <p className="text-gray-600">Enter your credentials to access the admin panel</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Reservations Management</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                View customer booking requests, update their status, and track all travel details.
+              </p>
             </div>
-
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
-                  placeholder="admin"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
-                  placeholder="Enter password"
-                  required
-                />
-              </div>
-
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
-                  {error}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
-              >
-                Login
-              </button>
-            </form>
-
-            <div className="mt-6 text-center text-sm text-gray-500">
-              <p>Username: admin</p>
-              <p>Password: admin2026!</p>
+            <div className="border-t border-gray-100 pt-4 mt-auto flex items-center justify-between">
+              <span className="text-xs font-semibold text-blue-650 bg-blue-50 px-2.5 py-1 rounded-full">
+                {pendingCount} pending reservation{pendingCount !== 1 ? 's' : ''}
+              </span>
+              <span className="text-sm font-bold text-blue-650 group-hover:underline flex items-center gap-1">
+                Go to Panel &rarr;
+              </span>
             </div>
-          </div>
+          </Link>
+
+          {/* Card 2: QR Manager */}
+          <Link 
+            href="/admin/qr-maneger"
+            className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <QrCode className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">QR Code Manager</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                Create, test, and download high-resolution QR codes for different pages of your website or special campaigns.
+              </p>
+            </div>
+            <div className="border-t border-gray-100 pt-4 mt-auto flex items-center justify-between">
+              <span className="text-xs font-semibold text-indigo-650 bg-indigo-50 px-2.5 py-1 rounded-full">
+                {qrCount} saved QR code{qrCount !== 1 ? 's' : ''}
+              </span>
+              <span className="text-sm font-bold text-indigo-650 group-hover:underline flex items-center gap-1">
+                Go to Manager &rarr;
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     );
   }
 
+  // view === 'bookings'
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
+    <div className="container mx-auto px-4 py-8 flex-grow">
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <div className="flex items-center justify-between">
             <div>
-              
-              <h1 className="text-2xl font-bold text-gray-900">Admin Panel</h1>
-              <p className="text-gray-600">Jackson Hole Taxi Service</p>
+              <p className="text-gray-500 text-sm font-medium">Total Bookings</p>
+              <p className="text-3xl font-bold text-gray-900 mt-1">{bookings.length}</p>
             </div>
-            
+            <Calendar className="w-10 h-10 text-blue-600" />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-gray-500 text-sm font-medium">Pending</p>
+              <p className="text-3xl font-bold text-yellow-600 mt-1">
+                {bookings.filter(b => b.status === 'pending').length}
+              </p>
+            </div>
+            <Clock className="w-10 h-10 text-yellow-600" />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-gray-500 text-sm font-medium">Confirmed</p>
+              <p className="text-3xl font-bold text-green-600 mt-1">
+                {bookings.filter(b => b.status === 'confirmed').length}
+              </p>
+            </div>
+            <CheckCircle className="w-10 h-10 text-green-600" />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-gray-500 text-sm font-medium">Today</p>
+              <p className="text-3xl font-bold text-blue-600 mt-1">
+                {bookings.filter(b => 
+                  new Date(b.createdAt).toDateString() === new Date().toDateString()
+                ).length}
+              </p>
+            </div>
+            <Calendar className="w-10 h-10 text-blue-600" />
+          </div>
+        </div>
+      </div>
+
+      {/* Bookings Table */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div className="p-6 border-b border-gray-200">
+          <div className="flex justify-between items-center">
+            <h2 className="text-xl font-bold text-gray-900">Reservations List</h2>
             <button
-              onClick={handleLogout}
-              className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors"
+              onClick={loadBookings}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors text-sm font-medium cursor-pointer"
             >
-              Logout
+              Refresh
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Stats */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Total Bookings</p>
-                <p className="text-3xl font-bold text-gray-900">{bookings.length}</p>
-              </div>
-              <Calendar className="w-10 h-10 text-blue-600" />
-            </div>
+        {loading ? (
+          <div className="p-12 text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="text-gray-500 mt-4">Loading bookings...</p>
           </div>
-
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Pending</p>
-                <p className="text-3xl font-bold text-yellow-600">
-                  {bookings.filter(b => b.status === 'pending').length}
-                </p>
-              </div>
-              <Clock className="w-10 h-10 text-yellow-600" />
-            </div>
+        ) : bookings.length === 0 ? (
+          <div className="p-12 text-center">
+            <p className="text-gray-500">No bookings yet.</p>
           </div>
-
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Confirmed</p>
-                <p className="text-3xl font-bold text-green-600">
-                  {bookings.filter(b => b.status === 'confirmed').length}
-                </p>
-              </div>
-              <CheckCircle className="w-10 h-10 text-green-600" />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Today</p>
-                <p className="text-3xl font-bold text-blue-600">
-                  {bookings.filter(b => 
-                    new Date(b.createdAt).toDateString() === new Date().toDateString()
-                  ).length}
-                </p>
-              </div>
-              <Calendar className="w-10 h-10 text-blue-600" />
-            </div>
-          </div>
-        </div>
-
-        {/* Bookings Table */}
-        <div className="bg-white rounded-xl shadow-sm">
-          <div className="p-6 border-b">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">All Reservations</h2>
-              <button
-                onClick={loadBookings}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors text-sm"
-              >
-                Refresh
-              </button>
-            </div>
-          </div>
-
-          {loading ? (
-            <div className="p-12 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-              <p className="text-gray-600 mt-4">Loading bookings...</p>
-            </div>
-          ) : bookings.length === 0 ? (
-            <div className="p-12 text-center">
-              <p className="text-gray-600">No bookings yet</p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Customer</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Contact</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Trip Details</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Date & Time</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Details</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Created</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                  {bookings.map((booking) => (
-                    <tr key={booking.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                            <User className="w-5 h-5 text-blue-600" />
-                          </div>
-                          <div>
-                            <p className="font-semibold text-gray-900">{booking.fullName}</p>
-                            <p className="text-sm text-gray-500">{booking.email}</p>
-                          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-gray-50 border-b border-gray-200">
+                <tr>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-550 uppercase">Customer</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-550 uppercase">Contact</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-550 uppercase">Trip Details</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-555 uppercase">Date & Time</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-555 uppercase">Details</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-555 uppercase">Created</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {bookings.map((booking) => (
+                  <tr key={booking.id} className="hover:bg-gray-50/50 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center shrink-0">
+                          <User className="w-5 h-5 text-blue-600" />
                         </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-2 text-gray-700">
-                          <Phone className="w-4 h-4" />
-                          <span className="font-medium">{booking.phone}</span>
+                        <div>
+                          <p className="font-semibold text-gray-900">{booking.fullName}</p>
+                          <p className="text-sm text-gray-500">{booking.email}</p>
                         </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-2">
-                          <div className="flex items-start gap-2">
-                            <MapPin className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
-                            <span className="text-sm text-gray-700">{booking.pickupLocation}</span>
-                          </div>
-                          <div className="flex items-start gap-2">
-                            <MapPin className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
-                            <span className="text-sm text-gray-700">{booking.dropoffLocation}</span>
-                          </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-2 text-gray-700">
+                        <Phone className="w-4 h-4 text-gray-400" />
+                        <span className="font-medium text-sm">{booking.phone}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="space-y-1.5">
+                        <div className="flex items-start gap-2">
+                          <MapPin className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                          <span className="text-sm text-gray-700 font-medium">{booking.pickupLocation}</span>
                         </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-gray-400" />
-                          <span className="text-sm font-medium text-gray-900">
-                            {booking.pickupDate}
-                          </span>
+                        <div className="flex items-start gap-2">
+                          <MapPin className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                          <span className="text-sm text-gray-700 font-medium">{booking.dropoffLocation}</span>
                         </div>
-                        <div className="flex items-center gap-2 mt-1">
-                          <Clock className="w-4 h-4 text-gray-400" />
-                          <span className="text-sm text-gray-600">
-                            {booking.pickupTime}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm text-gray-700">{booking.passengers} passengers</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Car className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm text-gray-700 capitalize">{booking.rideType}</span>
-                          </div>
-                          {booking.flightInfo && (
-                            <p className="text-sm text-gray-600">✈ {booking.flightInfo}</p>
-                          )}
-                          {booking.notes && (
-                            <p className="text-sm text-gray-500 italic mt-2">{booking.notes}</p>
-                          )}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className="text-sm text-gray-600">
-                          {formatDate(booking.createdAt)}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-semibold text-gray-900">
+                          {booking.pickupDate}
                         </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            
-          )}
-        </div>
+                      </div>
+                      <div className="flex items-center gap-2 mt-1">
+                        <Clock className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm text-gray-650 font-medium">
+                          {booking.pickupTime}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="space-y-1 text-sm text-gray-700">
+                        <div className="flex items-center gap-2">
+                          <Users className="w-4 h-4 text-gray-400" />
+                          <span>{booking.passengers} Passenger{booking.passengers !== '1' ? 's' : ''}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Car className="w-4 h-4 text-gray-400" />
+                          <span className="capitalize">{booking.rideType === 'taxi' ? 'Taxi' : 'Executive'}</span>
+                        </div>
+                        {booking.flightInfo && (
+                          <p className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded inline-block font-semibold mt-1">
+                            ✈ {booking.flightInfo}
+                          </p>
+                        )}
+                        {booking.notes && (
+                          <p className="text-xs text-gray-500 italic mt-2 max-w-xs break-words border-l-2 border-gray-250 pl-2">
+                            {booking.notes}
+                          </p>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-gray-500">
+                      {formatDate(booking.createdAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+      </div>
+    }>
+      <AdminPageContent />
+    </Suspense>
   );
 }
