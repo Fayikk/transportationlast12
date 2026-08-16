@@ -13,6 +13,7 @@ function AdminHeader({ handleLogout }: { handleLogout: () => void }) {
   const isHub = pathname === '/admin' && view !== 'bookings';
   const isBookings = pathname === '/admin' && view === 'bookings';
   const isQr = pathname === '/admin/qr-maneger';
+  const isBlog = pathname === '/admin/blog';
 
   return (
     <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
@@ -31,7 +32,7 @@ function AdminHeader({ handleLogout }: { handleLogout: () => void }) {
             <h1 className="text-xl font-bold text-gray-900 flex items-center gap-2">
               <span>Admin Panel</span>
               <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold uppercase tracking-wider">
-                {isHub ? 'Dashboard' : isBookings ? 'Reservations' : 'QR Manager'}
+                {isHub ? 'Dashboard' : isBookings ? 'Reservations' : isBlog ? 'Blog Manager' : 'QR Manager'}
               </span>
             </h1>
             <p className="text-xs text-gray-550">Jackson Hole Taxi Service</p>
@@ -53,12 +54,22 @@ function AdminHeader({ handleLogout }: { handleLogout: () => void }) {
             <Link
               href="/admin/qr-maneger"
               className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${
-                isQr 
-                  ? 'bg-white text-indigo-600 shadow-sm' 
+                isQr
+                  ? 'bg-white text-indigo-600 shadow-sm'
                   : 'text-gray-655 hover:text-gray-900'
               }`}
             >
               QR Manager
+            </Link>
+            <Link
+              href="/admin/blog"
+              className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${
+                isBlog
+                  ? 'bg-white text-green-600 shadow-sm'
+                  : 'text-gray-655 hover:text-gray-900'
+              }`}
+            >
+              Blog
             </Link>
           </nav>
           

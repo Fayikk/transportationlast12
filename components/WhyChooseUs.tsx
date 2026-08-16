@@ -1,5 +1,3 @@
-'use client';
-
 import { Clock, Shield, Users, DollarSign, ThumbsUp, Headphones } from 'lucide-react';
 
 const reasons = [
@@ -53,7 +51,7 @@ export default function WhyChooseUs() {
             Why Us?
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-3 mb-4">
-            Reasons to Choose ATransportation
+            Reasons to Choose Jackson Hole Taxi Service
           </h2>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
             We make a difference with our customer satisfaction focused service approach

@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { Users, Luggage, Wifi, Droplets, Star, Shield } from 'lucide-react';
 

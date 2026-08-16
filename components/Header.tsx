@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { Phone, Mountain } from 'lucide-react';
 
@@ -22,6 +20,16 @@ export default function Header() {
               </span>
             </div>
           </Link>
+
+          {/* Nav */}
+          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
+            <Link href="/services" className="hover:text-blue-600 transition-colors">Services</Link>
+            <Link href="/fleet" className="hover:text-blue-600 transition-colors">Fleet</Link>
+            <Link href="/pricing" className="hover:text-blue-600 transition-colors">Pricing</Link>
+            <Link href="/blog" className="hover:text-blue-600 transition-colors">Blog</Link>
+            <Link href="/about" className="hover:text-blue-600 transition-colors">About</Link>
+            <Link href="/contact" className="hover:text-blue-600 transition-colors">Contact</Link>
+          </nav>
 
           {/* Contact */}
           <div className="flex items-center gap-2 text-gray-700">

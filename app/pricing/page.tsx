@@ -2,23 +2,23 @@ import { Check, X, Plane, Briefcase, Star, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Pricing - ATransportation',
-  description: 'Transparent and competitive prices. Service with no hidden fees and guaranteed net pricing.',
+  title: 'Pricing',
+  description: 'Transparent and competitive prices for Jackson Hole, Wyoming transportation. Service with no hidden fees and guaranteed net pricing.',
 };
 
 const distancePricing = [
-  { distance: '0-20 km', sedan: 50, suv: 90, vip: 160, vito: 110 },
-  { distance: '21-40 km', sedan: 80, suv: 130, vip: 220, vito: 150 },
-  { distance: '41-60 km', sedan: 110, suv: 170, vip: 280, vito: 190 },
-  { distance: '61-80 km', sedan: 140, suv: 210, vip: 340, vito: 230 },
-  { distance: '80+ km', sedan: 'Custom Price', suv: 'Custom Price', vip: 'Custom Price', vito: 'Custom Price' },
+  { distance: '0-20 mi', sedan: 50, suv: 90, vip: 160, vito: 110 },
+  { distance: '21-40 mi', sedan: 80, suv: 130, vip: 220, vito: 150 },
+  { distance: '41-60 mi', sedan: 110, suv: 170, vip: 280, vito: 190 },
+  { distance: '61-80 mi', sedan: 140, suv: 210, vip: 340, vito: 230 },
+  { distance: '80+ mi', sedan: 'Custom Price', suv: 'Custom Price', vip: 'Custom Price', vito: 'Custom Price' },
 ];
 
 const airportPrices = [
-  { from: 'Istanbul Center', toSAW: 70, toIST: 110, toYHY: 'Upon request' },
-  { from: 'Kadiköy', toSAW: 60, toIST: 130, toYHY: 'Upon request' },
-  { from: 'Beyoğlu', toSAW: 100, toIST: 90, toYHY: 'Upon request' },
-  { from: 'Bakırköy', toSAW: 56, toIST: 100, toYHY: 'Upon request' },
+  { from: 'Jackson Hole Town Center', toJAC: 45, toIDA: 180, toSLC: 'Upon request' },
+  { from: 'Teton Village', toJAC: 60, toIDA: 200, toSLC: 'Upon request' },
+  { from: 'Wilson', toJAC: 50, toIDA: 190, toSLC: 'Upon request' },
+  { from: 'Grand Teton NP (South)', toJAC: 55, toIDA: 195, toSLC: 'Upon request' },
 ];
 
 const packages = [
@@ -172,7 +172,7 @@ export default function PricingPage() {
                 Airport Transfer Prices
               </h2>
               <p className="text-xl text-gray-600">
-                Fixed price guarantee for Istanbul airports
+                Fixed price guarantee for Jackson Hole area airports
               </p>
             </div>
 
@@ -183,16 +183,16 @@ export default function PricingPage() {
                     <tr>
                       <th className="px-6 py-4 text-left">From</th>
                       <th className="px-6 py-4 text-center">
-                        Sabiha Gökçen<br />
-                        <span className="text-sm font-normal text-gray-300">(SAW)</span>
+                        Jackson Hole Airport<br />
+                        <span className="text-sm font-normal text-gray-300">(JAC)</span>
                       </th>
                       <th className="px-6 py-4 text-center">
-                        Istanbul Airport<br />
-                        <span className="text-sm font-normal text-gray-300">(IST)</span>
+                        Idaho Falls Airport<br />
+                        <span className="text-sm font-normal text-gray-300">(IDA)</span>
                       </th>
                       <th className="px-6 py-4 text-center">
-                        Yeniköy<br />
-                        <span className="text-sm font-normal text-gray-300">(YHY)</span>
+                        Salt Lake City<br />
+                        <span className="text-sm font-normal text-gray-300">(SLC)</span>
                       </th>
                     </tr>
                   </thead>
@@ -201,13 +201,13 @@ export default function PricingPage() {
                       <tr key={idx} className="border-b border-gray-200 hover:bg-gray-50">
                         <td className="px-6 py-4 font-semibold text-gray-900">{row.from}</td>
                         <td className="px-6 py-4 text-center text-blue-600 font-bold">
-                          {typeof row.toSAW === 'number' ? `$${row.toSAW}` : row.toSAW}
+                          {typeof row.toJAC === 'number' ? `$${row.toJAC}` : row.toJAC}
                         </td>
                         <td className="px-6 py-4 text-center text-blue-600 font-bold">
-                          {typeof row.toIST === 'number' ? `$${row.toIST}` : row.toIST}
+                          {typeof row.toIDA === 'number' ? `$${row.toIDA}` : row.toIDA}
                         </td>
                         <td className="px-6 py-4 text-center text-gray-500">
-                          {row.toYHY}
+                          {row.toSLC}
                         </td>
                       </tr>
                     ))}
@@ -385,11 +385,11 @@ export default function PricingPage() {
               Get a Quote
             </Link>
             <a
-              href="tel:+905551234567"
+              href="tel:+13072030770"
               className="bg-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition-all inline-block border-2 border-white/30"
             >
               <Phone className="w-5 h-5 inline mr-2" />
-              +90 555 123 45 67
+              (307) 203-0770
             </a>
           </div>
         </div>

@@ -1,5 +1,4 @@
-'use client';
-
+import Link from 'next/link';
 import { Phone, Mail, MessageSquare, Mountain } from 'lucide-react';
 
 export default function Footer() {
@@ -87,6 +86,10 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-blue-400">⏰</span> 24/7 Service
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-blue-400">📝</span>
+                <Link href="/blog" className="hover:text-blue-400 transition-colors">Blog</Link>
               </li>
             </ul>
           </div>

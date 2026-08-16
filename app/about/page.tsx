@@ -1,9 +1,10 @@
 import { Users, Award, Clock, Shield, Target, Heart, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export const metadata = {
-  title: 'About Us - ATransportation',
-  description: 'As ATransportation, we have been providing safe, comfortable, and professional transportation services since 2018.',
+  title: 'About Us',
+  description: 'Jackson Hole Taxi Service has been providing safe, comfortable, and professional transportation services in Jackson Hole, Wyoming since 2013.',
 };
 
 const values = [
@@ -31,25 +32,25 @@ const values = [
 
 const team = [
   {
-    name: 'Ahmet Yılmaz',
+    name: 'John Anderson',
     role: 'Founder & CEO',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300',
     description: '15 years of experience in transportation sector',
   },
   {
-    name: 'Ayşe Demir',
+    name: 'Sarah Mitchell',
     role: 'Operations Manager',
     image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300',
     description: 'Customer satisfaction-focused management',
   },
   {
-    name: 'Mehmet Kaya',
+    name: 'Mark Thompson',
     role: 'Fleet Manager',
     image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300',
     description: 'Vehicle maintenance and management expert',
   },
   {
-    name: 'Zeynep Aydın',
+    name: 'Emily Carter',
     role: 'Customer Service',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300',
     description: '24/7 customer support leader',
@@ -57,10 +58,10 @@ const team = [
 ];
 
 const milestones = [
-  { year: '2018', title: 'Foundation', description: 'ATransportation was founded in Istanbul' },
-  { year: '2019', title: 'Growth', description: 'Fleet reached 20 vehicles' },
-  { year: '2020', title: 'Expansion', description: 'Corporate services started' },
-  { year: '2022', title: 'VIP Services', description: 'Luxury vehicle fleet added' },
+  { year: '2013', title: 'Foundation', description: 'Jackson Hole Taxi Service was founded in Jackson Hole, Wyoming' },
+  { year: '2015', title: 'Growth', description: 'Fleet expanded to serve the whole Teton County area' },
+  { year: '2018', title: 'Expansion', description: 'Corporate and ski resort transfer services started' },
+  { year: '2021', title: 'VIP Services', description: 'Luxury vehicle fleet added' },
   { year: '2024', title: 'Present', description: '50+ vehicles, 10,000+ happy customers' },
 ];
 
@@ -85,8 +86,8 @@ export default function AboutPage() {
               Service That Adds Value to Your Journey
             </h1>
             <p className="text-xl text-gray-300 leading-relaxed">
-              Since 2018, we have been making thousands of our customers happy by providing safe, 
-              comfortable, and professional transportation services in Istanbul.
+              Since 2013, we have been making thousands of our customers happy by providing safe,
+              comfortable, and professional transportation services in Jackson Hole, Wyoming.
             </p>
           </div>
         </div>
@@ -106,15 +107,15 @@ export default function AboutPage() {
                 </h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
                   <p>
-                    ATransportation was founded in Istanbul in 2018. We started with our founding 
-                    partners' 15 years of experience in the transportation sector and customer-focused approach.
+                    Jackson Hole Taxi Service was founded in Jackson Hole, Wyoming in 2013. We started with our
+                    founding partners' 15 years of experience in the transportation sector and customer-focused approach.
                   </p>
                   <p>
-                    From the first day, our goal was not just to provide transportation from point A to point B, 
+                    From the first day, our goal was not just to provide transportation from point A to point B,
                     but to turn this journey into a comfortable, safe, and enjoyable experience.
                   </p>
                   <p>
-                    Today, we are one of Istanbul's most reliable transportation service providers with over 
+                    Today, we are one of Jackson Hole's most reliable transportation service providers with over
                     50 vehicles, professional driver team, and thousands of happy customers.
                   </p>
                 </div>
@@ -122,11 +123,12 @@ export default function AboutPage() {
 
               <div>
                 <div className="relative">
-                  <div className="aspect-square rounded-2xl overflow-hidden">
-                    <img
+                  <div className="aspect-square rounded-2xl overflow-hidden relative">
+                    <Image
                       src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800"
-                      alt="About Us"
-                      className="w-full h-full object-cover"
+                      alt="Jackson Hole Taxi Service team and vehicle"
+                      fill
+                      className="object-cover"
                     />
                   </div>
                   <div className="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-xl shadow-xl">
@@ -252,11 +254,12 @@ export default function AboutPage() {
                 key={idx}
                 className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all group"
               >
-                <div className="aspect-square overflow-hidden">
-                  <img
+                <div className="aspect-square overflow-hidden relative">
+                  <Image
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
                 <div className="p-6">

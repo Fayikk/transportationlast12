@@ -2,8 +2,8 @@ import { Plane, Briefcase, PartyPopper, Clock, Shield, Star, CheckCircle } from 
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Our Services - ATransportation',
-  description: 'Airport transfers, corporate transportation, VIP chauffeur and more. Professional solutions for all your transportation needs.',
+  title: 'Our Services',
+  description: 'Airport transfers, corporate transportation, VIP chauffeur and more in Jackson Hole, Wyoming. Professional solutions for all your transportation needs.',
 };
 
 const services = [
@@ -11,7 +11,7 @@ const services = [
     icon: Plane,
     title: 'Airport Transfer',
     shortDesc: 'Safe and comfortable transfer to all airports',
-    description: 'We offer professional Taxi Services to Istanbul and surrounding airports. With our flight tracking system, we monitor your delays in real-time, ensuring you always arrive at the airport on time.',
+    description: 'We offer professional Taxi Services to Jackson Hole Airport and surrounding airports. With our flight tracking system, we monitor your delays in real-time, ensuring you always arrive at the airport on time.',
     features: [
       'Flight tracking system',
       'Meet & Greet service',
@@ -111,7 +111,7 @@ const services = [
     icon: Star,
     title: 'City Tours',
     shortDesc: 'Guided city tours',
-    description: 'Discover the most beautiful places in Istanbul and surrounding areas with our comfortable vehicles. Guided or free tour options.',
+    description: 'Discover the most beautiful places in Jackson Hole and surrounding areas, including Grand Teton National Park, with our comfortable vehicles. Guided or free tour options.',
     features: [
       'Experienced guides',
       'Custom route planning',
@@ -250,10 +250,10 @@ export default function ServicesPage() {
               Book Now
             </Link>
             <a
-              href="tel:+905551234567"
+              href="tel:+13072030770"
               className="bg-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition-all inline-block border-2 border-white/30"
             >
-              +90 555 123 45 67
+              (307) 203-0770
             </a>
           </div>
         </div>

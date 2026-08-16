@@ -2,8 +2,8 @@ import { Users, Luggage, Wifi, Droplets, Shield, Star, Check } from 'lucide-reac
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Our Fleet - ATransportation',
-  description: 'Comfortable, clean, and well-maintained vehicle fleet. Options for every need with Sedan, SUV, VIP Mercedes, and group vehicles.',
+  title: 'Our Fleet',
+  description: 'Comfortable, clean, and well-maintained vehicle fleet serving Jackson Hole, Wyoming. Options for every need with Sedan, SUV, VIP Mercedes, and group vehicles.',
 };
 
 const vehicles = [

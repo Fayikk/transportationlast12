@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { Plane, Briefcase, PartyPopper, Clock, Shield, Star } from 'lucide-react';
 

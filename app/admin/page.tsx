@@ -3,8 +3,8 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { 
-  Calendar, QrCode, MapPin, Phone, User, Users, Car, Clock, CheckCircle 
+import {
+  Calendar, QrCode, MapPin, Phone, User, Users, Car, Clock, CheckCircle, FileText
 } from 'lucide-react';
 
 type Booking = {
@@ -33,6 +33,7 @@ function AdminPageContent() {
   const [loading, setLoading] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
   const [qrCount, setQrCount] = useState(0);
+  const [postCount, setPostCount] = useState(0);
 
   // Load Bookings
   const loadBookings = async () => {
@@ -57,7 +58,7 @@ function AdminPageContent() {
 
   useEffect(() => {
     loadBookings();
-    
+
     // Load QR count from storage
     const stored = localStorage.getItem("admin_qr_items");
     if (stored) {
@@ -70,6 +71,14 @@ function AdminPageContent() {
         console.error(e);
       }
     }
+
+    // Load blog post count
+    fetch('/api/posts')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) setPostCount(data.posts.length);
+      })
+      .catch((e) => console.error(e));
   }, []);
 
   const formatDate = (dateString: string) => {
@@ -90,7 +99,7 @@ function AdminPageContent() {
           <p className="mt-2 text-gray-600 text-lg">Please select the action you want to perform.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Card 1: Bookings */}
           <Link 
             href="/admin?v=bookings"
@@ -134,6 +143,30 @@ function AdminPageContent() {
                 {qrCount} saved QR code{qrCount !== 1 ? 's' : ''}
               </span>
               <span className="text-sm font-bold text-indigo-650 group-hover:underline flex items-center gap-1">
+                Go to Manager &rarr;
+              </span>
+            </div>
+          </Link>
+
+          {/* Card 3: Blog Manager */}
+          <Link
+            href="/admin/blog"
+            className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <FileText className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Blog Manager</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                Write and publish articles and travel guides to boost search engine visibility.
+              </p>
+            </div>
+            <div className="border-t border-gray-100 pt-4 mt-auto flex items-center justify-between">
+              <span className="text-xs font-semibold text-green-650 bg-green-50 px-2.5 py-1 rounded-full">
+                {postCount} article{postCount !== 1 ? 's' : ''}
+              </span>
+              <span className="text-sm font-bold text-green-650 group-hover:underline flex items-center gap-1">
                 Go to Manager &rarr;
               </span>
             </div>

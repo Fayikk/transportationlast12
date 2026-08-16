@@ -36,8 +36,11 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60"></div>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center text-white px-4">
-            <h1 className="text-5xl md:text-7xl font-bold mb-4 drop-shadow-2xl">
+            <p className="text-lg md:text-xl uppercase tracking-wider drop-shadow-2xl font-semibold mb-2">
               Jackson Hole, Wyoming
+            </p>
+            <h1 className="text-5xl md:text-7xl font-bold mb-4 drop-shadow-2xl">
+              Safe and Comfortable Taxi Service
             </h1>
             <p className="text-2xl md:text-3xl drop-shadow-2xl font-light">
               Premium Transportation Service
@@ -96,13 +99,13 @@ export default function Hero() {
           </div>
 
           {/* Main Title */}
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+          <h2 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
             Safe and Comfortable
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800">
               Taxi Service
             </span>
-          </h1>
+          </h2>
 
           {/* Grand Teton Image Below Title */}
           <div className="relative w-full max-w-3xl mx-auto h-64 rounded-3xl overflow-hidden shadow-2xl mb-8">
